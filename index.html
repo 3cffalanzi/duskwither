@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Screen</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            background: black;
+        }
+
+        .bg {
+            position: fixed;
+            inset: 0;
+            background-image: url('https://files.catbox.moe/0bvokv.jpg');
+            background-size: cover;
+            background-position: center;
+            z-index: -1;
+            filter: brightness(0.8);
+        }
+
+        .text {
+            position: absolute;
+            top: 5%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: #ffffff;
+            font-size: 26px;
+            font-weight: 700;
+            text-align: center;
+            text-shadow: 0 0 10px #ffffff;
+            white-space: pre-line;
+        }
+
+        .closebtn {
+            position: absolute;
+            bottom: 90px;
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 10px 25px;
+            background: rgba(255,255,255,0.1);
+            color: white;
+            font-size: 18px;
+            border: 1px solid white;
+            cursor: pointer;
+            border-radius: 6px;
+            text-shadow: 0 0 8px #ffffff;
+        }
+
+        .hint {
+            position: absolute;
+            bottom: 50px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: white;
+            font-size: 17px;
+            font-weight: 500;
+            text-shadow: 0 0 6px #ffffff;
+        }
+
+        .newImage {
+            position: fixed;
+            inset: 0;
+            display: none;
+            background-size: cover;
+            background-position: center;
+            z-index: 999;
+        }
+
+        /* النص الجديد أثناء التجميد */
+        .freezeText {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translateX(-50%);
+            color: #ff4d4d;
+            font-size: 30px;
+            font-weight: 800;
+            text-shadow: 0 0 12px red;
+            z-index: 1000;
+            display: none;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="bg"></div>
+
+<div class="text">
+Every route leads to one source
+Duśkwither
+
+https://discord.gg/EeeQr6KTzX
+</div>
+
+<!-- الصوت الأول -->
+<audio id="mainAudio" src="https://files.catbox.moe/q0t0of.m4a" autoplay></audio>
+
+<button class="closebtn">
+    CLOSE
+</button>
+
+<div class="hint">
+Press ESC to continue…
+</div>
+
+<!-- الصورة الي تظهر عند ضغط ESC -->
+<div class="newImage" id="newInterface"
+     style="background-image: url('https://i.pinimg.com/originals/14/d5/6a/14d56a8fdebe86b0062a2833d1007545.gif');">
+</div>
+
+<!-- الصوت الثاني -->
+<audio id="newAudio" src="https://files.catbox.moe/zfwmmm.mp3"></audio>
+
+<!-- العبارة الخاصة -->
+<div class="freezeText" id="freezeText">
+Close attempt intercepted. Duśkwither rejects your request
+</div>
+
+<script>
+
+    let frozen = false;
+
+    document.addEventListener("keydown", function (e) {
+
+        if (e.key === "Escape") {
+
+            // إظهار الصورة الثانية
+            document.getElementById("newInterface").style.display = "block";
+
+            // إخفاء كل العناصر
+            document.querySelector(".text").style.display = "none";
+            document.querySelector(".hint").style.display = "none";
+            document.querySelector(".closebtn").style.display = "none";
+            document.querySelector(".bg").style.display = "none";
+
+            // إظهار العبارة الجديدة
+            document.getElementById("freezeText").style.display = "block";
+
+            // إيقاف الصوت القديم
+            document.getElementById("mainAudio").pause();
+
+            // تشغيل الصوت الجديد
+            document.getElementById("newAudio").play();
+
+            frozen = true;
+        }
+
+        // يمنع الأزرار بعد التجميد
+        if (frozen) {
+            e.preventDefault();
+            e.stopImmediatePropagation();
+            return false;
+        }
+
+    });
+
+    // يمنع الماوس بالكامل
+    function lock(e) {
+        if (frozen) {
+            e.preventDefault();
+            e.stopImmediatePropagation();
+            return false;
+        }
+    }
+
+    document.addEventListener("mousedown", lock);
+    document.addEventListener("mouseup", lock);
+    document.addEventListener("click", lock);
+    document.addEventListener("contextmenu", lock);
+    document.addEventListener("mousemove", lock, true);
+
+</script>
+
+</body>
+</html>
